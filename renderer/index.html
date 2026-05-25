@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>草莓钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="window-frame">
+    <!-- 标题栏 -->
+    <div class="title-bar">
+      <span class="title-bar-text">草莓钟</span>
+      <div class="title-bar-controls">
+        <button class="title-btn minimize" id="btn-minimize" title="最小化">&#x2014;</button>
+        <button class="title-btn close" id="btn-close" title="关闭">&#x2715;</button>
+      </div>
+    </div>
+
+    <!-- 模式切换 -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="work">工作</button>
+      <button class="mode-tab" data-mode="shortBreak">短休</button>
+      <button class="mode-tab" data-mode="longBreak">长休</button>
+    </div>
+
+    <!-- 计时器圆盘 -->
+    <div class="timer-container">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="berryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF4757" />
+            <stop offset="100%" stop-color="#FF6B81" />
+          </linearGradient>
+        </defs>
+        <circle class="progress-bg" cx="100" cy="100" r="90" />
+        <circle class="progress-fill" cx="100" cy="100" r="90" id="progress-circle" />
+      </svg>
+      <div class="timer-content">
+        <div class="strawberry-icon">&#127827;</div>
+        <div class="time-display" id="time-display">25:00</div>
+        <div class="time-controls">
+          <button class="time-adj" id="btn-minus">&#8722;</button>
+          <span class="mode-label" id="mode-label">工作</span>
+          <button class="time-adj" id="btn-plus">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="action-bar">
+      <button class="action-btn primary" id="btn-start">开始</button>
+      <button class="action-btn" id="btn-reset">重置</button>
+    </div>
+
+    <!-- 进度统计 -->
+    <div class="stats-bar">
+      <span class="stats-text">今日番茄：</span>
+      <span class="tomato-count" id="tomato-count">0</span>
+      <span class="stats-icon">&#127827;</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
